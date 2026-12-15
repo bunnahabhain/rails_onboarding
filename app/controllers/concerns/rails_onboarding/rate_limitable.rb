@@ -79,7 +79,7 @@ module RailsOnboarding
     # Response when rate limit is exceeded
     def rate_limit_exceeded_response
       retry_after = (rate_limit_reset_time - Time.current).to_i
-      message = "Too many requests. Please retry after #{retry_after} seconds."
+      message = Localization.text("flash.too_many_requests", seconds: retry_after)
 
       response.set_header("Retry-After", retry_after.to_s)
       response.set_header("X-RateLimit-Limit", rate_limit_per_period.to_s)

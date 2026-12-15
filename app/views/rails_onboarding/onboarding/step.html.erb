@@ -2,9 +2,9 @@
   <div class="step-description">
     <p class="step-intro">
       <% if @current_step %>
-        Welcome to the <%= @current_step[:title].downcase %> step of your onboarding journey.
+        <%= onboarding_text("step.intro", step: localized_step_title(@current_step).downcase) %>
       <% else %>
-        Welcome to this step of your onboarding journey.
+        <%= onboarding_text("step.intro_unnamed") %>
       <% end %>
     </p>
   </div>
@@ -12,8 +12,8 @@
   <div class="step-content">
     <% if @current_step %>
       <div class="step-placeholder">
-        <h2>Step: <%= @current_step[:title] %></h2>
-        <p>This step is not yet fully configured. Please contact support if you see this message.</p>
+        <h2><%= onboarding_text("step.heading", step: localized_step_title(@current_step)) %></h2>
+        <p><%= onboarding_text("step.not_configured") %></p>
 
         <div class="step-debug">
           <strong>Debug Info:</strong><br>
@@ -25,8 +25,8 @@
       </div>
     <% else %>
       <div class="step-error">
-        <h2>Configuration Error</h2>
-        <p>No step information is available. Please check your onboarding configuration.</p>
+        <h2><%= onboarding_text("step.missing_heading") %></h2>
+        <p><%= onboarding_text("step.missing") %></p>
       </div>
     <% end %>
   </div>

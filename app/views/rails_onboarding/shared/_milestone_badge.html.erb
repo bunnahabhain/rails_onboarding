@@ -12,7 +12,7 @@
   </div>
   
   <div class="onboarding-badge-content">
-    <div class="onboarding-badge-title"><%= milestone[:title] %></div>
+    <div class="onboarding-badge-title"><%= RailsOnboarding::Localization.milestone(milestone, :title) %></div>
     <div class="badge-points">+<%= milestone[:points] %></div>
   </div>
   

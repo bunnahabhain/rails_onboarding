@@ -4,7 +4,8 @@ export default class extends Controller {
     static values = {
         progress: Number,
         totalSteps: Number,
-        currentStep: Number
+        currentStep: Number,
+        stepText: { type: String, default: 'Step {current}' }
     }
 
     connect() {
@@ -28,12 +29,14 @@ export default class extends Controller {
         const progressFill = this.element.querySelector('.onboarding-progress-fill')
         const progressText = this.element.querySelector('.current-progress')
 
-        if (progressFill) {
+        // Only what the page passed a value for. Without this the server's own "Step 3" and bar were
+        // overwritten with "Step 1" and 0% on every page that loads this controller.
+        if (progressFill && this.hasProgressValue) {
             progressFill.style.setProperty('--onboarding-progress-width', `${this.progressValue}%`)
         }
 
-        if (progressText) {
-            progressText.textContent = `Step ${this.currentStepValue || 1}`
+        if (progressText && this.hasCurrentStepValue) {
+            progressText.textContent = this.stepTextValue.replace('{current}', this.currentStepValue)
         }
     }
 

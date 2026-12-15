@@ -1,18 +1,18 @@
 <div class="welcome-step">
   <h1 class="step-heading">
-    <%= RailsOnboarding.configuration.welcome_heading %>
+    <%= localized_welcome_heading %>
   </h1>
   <h2 class="step-subheading">
-    <%= RailsOnboarding.configuration.welcome_subheading %>
+    <%= localized_welcome_subheading %>
   </h2>
 
   <div class="welcome-features">
-    <h3>What you'll learn:</h3>
+    <h3><%= onboarding_text("welcome.features_heading") %></h3>
     <ul class="feature-list" role="list">
       <% RailsOnboarding.configuration.welcome_features.each do |feature| %>
         <li class="feature-item">
           <span class="feature-icon"><%= feature[:icon] %></span>
-          <span class="feature-text"><%= feature[:text] %></span>
+          <span class="feature-text"><%= localized_welcome_feature(feature) %></span>
         </li>
       <% end %>
     </ul>
@@ -20,13 +20,13 @@
 
   <div class="time-estimate">
     <p class="estimate-text">
-      <strong>Estimated time:</strong> About 3-5 minutes
+      <%= onboarding_text("welcome.time_estimate_html") %>
     </p>
   </div>
 
   <div class="onboarding-actions">
     <%= form_with url: rails_onboarding.next_onboarding_path, method: :post, local: true, class: "onboarding-form" do |form| %>
-      <%= form.submit "Let's Get Started! 🎉", class: "primary-action" %>
+      <%= form.submit onboarding_text("welcome.start"), class: "primary-action" %>
     <% end %>
   </div>
 

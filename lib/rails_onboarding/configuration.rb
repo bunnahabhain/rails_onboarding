@@ -67,12 +67,12 @@ module RailsOnboarding
       @custom_js_path = nil
       @redirect_after_completion = :root_path
       @redirect_after_skip = :root_path
-      @welcome_heading = "We're excited to have you here!"
-      @welcome_subheading = "Now, let's take a few moments to get you set up and familiar with a few things you need to know to get started."
+      @welcome_heading = Localization::ENGLISH.dig(:welcome, :heading)
+      @welcome_subheading = Localization::ENGLISH.dig(:welcome, :subheading)
       @welcome_features = [
-        { icon: "👤", text: "Set up your profile" },
-        { icon: "📝", text: "Create your first item" },
-        { icon: "🔍", text: "Explore key features" }
+        { key: :default_profile, icon: "👤", text: "Set up your profile" },
+        { key: :default_item, icon: "📝", text: "Create your first item" },
+        { key: :default_explore, icon: "🔍", text: "Explore key features" }
       ]
 
       # Optional override for the admin User Management search box. The

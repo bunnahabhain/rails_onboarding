@@ -20,6 +20,7 @@ export default class extends Controller {
         feature: String,
         dismissUrl: { type: String, default: "" }, // rails_onboarding.dismiss_tooltip_path(tooltip_id: feature)
         dismissible: { type: Boolean, default: true },
+        dismissLabel: { type: String, default: "Dismiss" }, // what a screen reader calls the x
         trigger: { type: String, default: "hover" }, // hover, click, focus, idle, scroll, contextual
         idleTime: { type: Number, default: 3000 }, // ms before showing on idle
         scrollThreshold: { type: Number, default: 0.5 }, // % of element visible before showing
@@ -396,7 +397,7 @@ export default class extends Controller {
       <div class="tooltip-arrow"></div>
       <div class="tooltip-inner">
         ${content}
-        ${this.dismissibleValue ? '<button type="button" class="tooltip-dismiss" aria-label="Dismiss">×</button>' : ''}
+        ${this.dismissibleValue ? '<button type="button" class="tooltip-dismiss" aria-label="${this.dismissLabelValue}">×</button>' : ''}
       </div>
     `
 
@@ -1210,7 +1211,7 @@ export default class extends Controller {
         if (this.tooltip) {
             const inner = this.tooltip.querySelector('.tooltip-inner')
             if (inner) {
-                inner.innerHTML = newContent + (this.dismissibleValue ? '<button type="button" class="tooltip-dismiss" aria-label="Dismiss">×</button>' : '')
+                inner.innerHTML = newContent + (this.dismissibleValue ? '<button type="button" class="tooltip-dismiss" aria-label="${this.dismissLabelValue}">×</button>' : '')
 
                 // Re-setup dismiss handler
                 if (this.dismissibleValue) {

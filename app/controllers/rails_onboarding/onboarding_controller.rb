@@ -81,12 +81,12 @@ module RailsOnboarding
     def next
       unless @current_step
         respond_to do |format|
-          format.html { redirect_to onboarding_path, alert: "Invalid step. Redirecting to current step." }
+          format.html { redirect_to onboarding_path, alert: Localization.text("flash.invalid_step") }
           format.turbo_stream do
             render turbo_stream: turbo_stream.replace(
               "flash-messages",
               partial: "rails_onboarding/shared/flash",
-              locals: { alert: "Invalid step. Please try again." }
+              locals: { alert: Localization.text("flash.invalid_step_retry") }
             )
           end
         end
@@ -147,13 +147,13 @@ module RailsOnboarding
       else
         respond_to do |format|
           format.html do
-            redirect_to onboarding_path, alert: "This step cannot be skipped."
+            redirect_to onboarding_path, alert: Localization.text("messages.cannot_skip")
           end
           format.turbo_stream do
             render turbo_stream: turbo_stream.replace(
               "flash-messages",
               partial: "rails_onboarding/shared/flash",
-              locals: { alert: "This step cannot be skipped." }
+              locals: { alert: Localization.text("messages.cannot_skip") }
             ), status: :unprocessable_entity
           end
         end
@@ -163,12 +163,12 @@ module RailsOnboarding
     def back
       unless current_user.can_go_back?
         respond_to do |format|
-          format.html { redirect_to onboarding_path, alert: "Cannot go back from the first step." }
+          format.html { redirect_to onboarding_path, alert: Localization.text("messages.cannot_go_back") }
           format.turbo_stream do
             render turbo_stream: turbo_stream.replace(
               "flash-messages",
               partial: "rails_onboarding/shared/flash",
-              locals: { alert: "Cannot go back from the first step." }
+              locals: { alert: Localization.text("messages.cannot_go_back") }
             ), status: :unprocessable_entity
           end
         end
@@ -186,7 +186,7 @@ module RailsOnboarding
       current_user.restart_onboarding!(session_id: session_id)
       RailsOnboarding::SessionManager.clear_session(current_user, session)
 
-      redirect_to onboarding_path, notice: "Onboarding has been restarted."
+      redirect_to onboarding_path, notice: Localization.text("messages.restarted")
     end
 
     private
@@ -301,11 +301,11 @@ module RailsOnboarding
 
     def redirect_to_after_completion(awarded_milestones = [])
       path = RailsOnboarding.configuration.redirect_after_completion
-      notice = "Welcome! You've completed the onboarding."
+      notice = Localization.text("flash.completed")
 
       if awarded_milestones.any?
-        milestone_text = awarded_milestones.map { |m| "#{m[:icon]} #{m[:title]}" }.join(", ")
-        notice += " Milestones achieved: #{milestone_text}"
+        milestone_text = awarded_milestones.map { |m| "#{m[:icon]} #{Localization.milestone(m, :title)}" }.join(", ")
+        notice = "#{notice} #{Localization.text("flash.milestones_achieved", milestones: milestone_text)}"
       end
 
       redirect_to main_app.send(path), notice: notice
@@ -313,7 +313,7 @@ module RailsOnboarding
 
     def redirect_to_after_skip
       path = RailsOnboarding.configuration.redirect_after_skip
-      redirect_to main_app.send(path), notice: "You can explore features at your own pace."
+      redirect_to main_app.send(path), notice: Localization.text("messages.skipped")
     end
 
     def process_step_data(step_name, data)
@@ -352,7 +352,7 @@ module RailsOnboarding
       Rails.logger.error("Validation error in onboarding: #{exception.message}")
       Rails.logger.error(exception.backtrace.join("\n")) if Rails.env.development?
 
-      error_message = "Unable to save changes: #{exception.record.errors.full_messages.join(', ')}"
+      error_message = Localization.text("messages.validation_error", errors: exception.record.errors.full_messages.join(", "))
 
       respond_to do |format|
         format.html do
@@ -373,13 +373,13 @@ module RailsOnboarding
 
       respond_to do |format|
         format.html do
-          redirect_to main_app.root_path, alert: "Resource not found. Please try again."
+          redirect_to main_app.root_path, alert: Localization.text("flash.not_found")
         end
         format.turbo_stream do
           render turbo_stream: turbo_stream.replace(
             "flash-messages",
             partial: "rails_onboarding/shared/flash",
-            locals: { alert: "Resource not found. Please try again." }
+            locals: { alert: Localization.text("flash.not_found") }
           ), status: :not_found
         end
       end
@@ -390,7 +390,7 @@ module RailsOnboarding
       Rails.logger.error(exception.backtrace.join("\n"))
 
       error_message = if Rails.env.production?
-                        "An unexpected error occurred. Please try again or contact support."
+                        Localization.text("flash.unexpected_error")
       else
                         "Error: #{exception.message}"
       end
@@ -402,7 +402,7 @@ module RailsOnboarding
     def handle_configuration_error(message)
       Rails.logger.error("Configuration error: #{message}")
 
-      error_message = "Onboarding configuration error. Please contact support."
+      error_message = Localization.text("flash.configuration_error")
 
       respond_to do |format|
         format.html do

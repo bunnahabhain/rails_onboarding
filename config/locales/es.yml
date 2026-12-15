@@ -1,5 +1,8 @@
 es:
   rails_onboarding:
+    # The browser tab, on the engine's own pages
+    page_title: "%{app}: primeros pasos"
+
     # Navigation
     navigation:
       next: "Siguiente"
@@ -8,6 +11,8 @@ es:
       skip_all: "Omitir Todo"
       finish: "Finalizar"
       restart: "Reiniciar"
+      skip_step: "Omitir este paso"
+      exit: "Salir de la configuración"
 
     # Actions
     actions:
@@ -30,6 +35,10 @@ es:
     progress:
       step_of: "Paso %{current} de %{total}"
       percent_complete: "%{percent}% completado"
+      step: "Paso %{current}"
+      of: "de %{total}"
+      points: "%{points} puntos"
+      latest: "Último logro: %{milestone}"
 
     # Tooltips
     tooltips:
@@ -42,6 +51,28 @@ es:
       achievement_unlocked: "¡Logro Desbloqueado!"
       points_earned: "%{points} puntos ganados"
       view_all: "Ver todos los logros"
+      heading: "Tus logros"
+      total_points: "Puntos totales"
+      count_label: "Logros"
+      achieved: "Logros obtenidos"
+      available: "Logros disponibles"
+      none: "No hay logros disponibles"
+      none_hint: "¡Completa los pasos para obtener tus primeros logros!"
+      achieved_heading: "¡Logro obtenido!"
+      you_earned: "Has ganado"
+      points_exclaimed: "puntos"
+      view_all_achievements: "Ver todos los logros"
+      points_label: "puntos"
+      status_achieved: "Obtenido"
+      status_pending: "Aún no obtenido"
+      how_heading: "Cómo obtener este logro:"
+      how_step_html: "Completa el paso %{step}."
+      how_completed: "Completa todos los pasos."
+      how_early_adopter: "Regístrate en la primera hora tras crear la cuenta."
+      how_custom: "Este logro tiene requisitos propios."
+      how_other: "Realiza determinadas acciones para obtener este logro."
+      back: "← Volver a tus logros"
+      continue: "Continuar la configuración"
 
     # Errors
     errors:
@@ -60,3 +91,50 @@ es:
       confirm: "Confirmar"
       yes: "Sí"
       no: "No"
+      dismiss: "Cerrar"
+      home: "Inicio"
+
+    banner:
+      step_html: "Paso %{current} de %{total}: %{step}"
+      continue: "Continuar →"
+
+    welcome:
+      heading: "¡Nos alegra tenerte aquí!"
+      subheading: "Dediquemos unos momentos a configurar tu cuenta y a ver lo esencial para empezar."
+      features_heading: "Qué aprenderás:"
+      time_estimate_html: "<strong>Tiempo estimado:</strong> de 3 a 5 minutos"
+      start: "¡Empecemos! 🎉"
+      features:
+        default_profile: "Configurar tu perfil"
+        default_item: "Crear tu primer elemento"
+        default_explore: "Explorar las funciones principales"
+
+    help:
+      heading: "¿Necesitas ayuda?"
+      close: "Entendido"
+      welcome: "Estos pasos te presentan las funciones principales. Puedes omitir cualquier paso que no sea obligatorio."
+      profile: "Tu perfil sirve para personalizar tu experiencia. Podrás cambiarlo todo más adelante."
+      first_action: "Elige lo que más te interese: podrás explorar el resto después."
+      explore: "Este es un resumen de lo que tienes disponible. ¡No hace falta recordarlo todo!"
+      other: "Tómate tu tiempo en cada paso. Siempre encontrarás ayuda en el menú principal."
+
+    step:
+      intro: "Te damos la bienvenida a este paso: %{step}."
+      intro_unnamed: "Te damos la bienvenida a este paso."
+      heading: "Paso: %{step}"
+      not_configured: "Este paso aún no está listo. Ponte en contacto con soporte si ves este mensaje."
+      missing_heading: "Error de configuración"
+      missing: "No hay información sobre este paso. Revisa la configuración."
+
+    flash:
+      invalid_step: "Paso no válido. Este es el paso actual."
+      invalid_step_retry: "Paso no válido. Inténtalo de nuevo."
+      completed: "¡Te damos la bienvenida! Has completado todos los pasos."
+      milestones_achieved: "Logros obtenidos: %{milestones}"
+      not_found: "No se encontró la página. Inténtalo de nuevo."
+      unexpected_error: "Se produjo un error inesperado. Inténtalo de nuevo o ponte en contacto con soporte."
+      configuration_error: "Error de configuración. Ponte en contacto con soporte."
+      milestone_not_found: "Logro no encontrado"
+      milestones_sign_in: "Inicia sesión para ver tus logros"
+      milestones_disabled: "Los logros no están activados"
+      too_many_requests: "Demasiadas solicitudes. Inténtalo de nuevo en %{seconds} segundos."

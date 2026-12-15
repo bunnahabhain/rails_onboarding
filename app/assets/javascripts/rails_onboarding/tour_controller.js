@@ -34,6 +34,9 @@ export default class extends Controller {
         // spotlight is a trap, because following it navigates away and the tour is
         // either lost or restarted from step one. Overridable per step.
         allowInteraction: { type: Boolean, default: true },
+        // The progress line, in the page's language. {current} and {total} are filled in. The buttons'
+        // labels are given per step: nextLabel, prevLabel, skipLabel and completeLabel.
+        progressText: { type: String, default: "Step {current} of {total}" },
         tourId: String
     }
 
@@ -112,6 +115,11 @@ export default class extends Controller {
             allowInteraction: step.allowInteraction ?? this.allowInteractionValue,
             ...step
         }))
+    }
+
+    progressLine() {
+        return this.progressTextValue.replace('{current}', this.currentStepIndex + 1)
+                                     .replace('{total}', this.tourSteps.length)
     }
 
     /**
@@ -535,7 +543,7 @@ export default class extends Controller {
                             <div class="tour-progress-fill" style="width: ${((this.currentStepIndex + 1) / this.tourSteps.length) * 100}%"></div>
                         </div>
                         <div class="tour-progress-text">
-                            Step ${this.currentStepIndex + 1} of ${this.tourSteps.length}
+                            ${this.progressLine()}
                         </div>
                     </div>
                 ` : ''}
@@ -751,7 +759,7 @@ export default class extends Controller {
         }
 
         if (progressText) {
-            progressText.textContent = `Step ${this.currentStepIndex + 1} of ${this.tourSteps.length}`
+            progressText.textContent = this.progressLine()
         }
     }
 

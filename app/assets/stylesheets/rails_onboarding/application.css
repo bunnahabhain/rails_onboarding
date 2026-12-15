@@ -812,6 +812,9 @@
 
 .skip-options {
     display: flex;
+    /* Longer labels, in another language, go on two lines rather than off a phone. */
+    flex-wrap: wrap;
+    justify-content: center;
     gap: var(--onboarding-space-md);
     align-items: center;
 }

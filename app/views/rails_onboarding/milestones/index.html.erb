@@ -5,16 +5,16 @@
      data-controller="milestone-dashboard"
      data-milestone-dashboard-milestones-path-value="<%= milestones_path %>">
   <div class="milestone-header">
-    <h1 class="milestone-title">🏆 Your Achievements</h1>
+    <h1 class="milestone-title">🏆 <%= onboarding_text("milestones.heading") %></h1>
     <div class="milestone-header-actions">
       <div class="milestone-stats">
         <div class="total-points">
           <span class="points-value" data-milestone-dashboard-target="pointsValue"><%= @total_points %></span>
-          <span class="points-label">Total Points</span>
+          <span class="points-label"><%= onboarding_text("milestones.total_points") %></span>
         </div>
         <div class="achievement-count">
           <span class="count-value" data-milestone-dashboard-target="countValue"><%= @achieved_milestones.length %></span>
-          <span class="count-label">Milestones</span>
+          <span class="count-label"><%= onboarding_text("milestones.count_label") %></span>
         </div>
       </div>
 
@@ -24,7 +24,7 @@
       <% if main_app.respond_to?(:root_path) %>
         <%= link_to main_app.root_path, class: "milestone-home-link" do %>
           <span class="milestone-home-icon" aria-hidden="true">🏠</span>
-          Home
+          <%= onboarding_text("common.home") %>
         <% end %>
       <% end %>
     </div>
@@ -32,15 +32,15 @@
 
   <% if @achieved_milestones.any? %>
     <section class="achieved-milestones">
-      <h2 class="onboarding-section-title">🎉 Achieved Milestones</h2>
+      <h2 class="onboarding-section-title">🎉 <%= onboarding_text("milestones.achieved") %></h2>
       <div class="milestone-grid">
         <% @achieved_milestones.each do |milestone| %>
           <div class="milestone-card milestone-achieved" data-milestone-dashboard-target="milestoneCard">
             <div class="milestone-icon"><%= milestone[:icon] %></div>
             <div class="milestone-content">
-              <h3 class="milestone-name"><%= milestone[:title] %></h3>
-              <p class="milestone-description"><%= milestone[:description] %></p>
-              <div class="milestone-points">+<%= milestone[:points] %> points</div>
+              <h3 class="milestone-name"><%= localized_milestone_title(milestone) %></h3>
+              <p class="milestone-description"><%= localized_milestone_description(milestone) %></p>
+              <div class="milestone-points">+<%= onboarding_text("progress.points", points: milestone[:points]) %></div>
             </div>
           </div>
         <% end %>
@@ -50,15 +50,15 @@
 
   <% if @available_milestones.any? %>
     <section class="available-milestones">
-      <h2 class="onboarding-section-title">🎯 Available Milestones</h2>
+      <h2 class="onboarding-section-title">🎯 <%= onboarding_text("milestones.available") %></h2>
       <div class="milestone-grid">
         <% @available_milestones.each do |milestone| %>
           <div class="milestone-card milestone-available" data-milestone-dashboard-target="milestoneCard">
             <div class="milestone-icon milestone-locked"><%= milestone[:icon] %></div>
             <div class="milestone-content">
-              <h3 class="milestone-name"><%= milestone[:title] %></h3>
-              <p class="milestone-description"><%= milestone[:description] %></p>
-              <div class="milestone-points">+<%= milestone[:points] %> points</div>
+              <h3 class="milestone-name"><%= localized_milestone_title(milestone) %></h3>
+              <p class="milestone-description"><%= localized_milestone_description(milestone) %></p>
+              <div class="milestone-points">+<%= onboarding_text("progress.points", points: milestone[:points]) %></div>
             </div>
           </div>
         <% end %>
@@ -69,8 +69,8 @@
   <% if @achieved_milestones.empty? && @available_milestones.empty? %>
     <div class="onboarding-empty-state">
       <div class="onboarding-empty-icon">🎯</div>
-      <h2>No milestones available</h2>
-      <p>Complete onboarding steps to start earning achievements!</p>
+      <h2><%= onboarding_text("milestones.none") %></h2>
+      <p><%= onboarding_text("milestones.none_hint") %></p>
     </div>
   <% end %>
 </div>

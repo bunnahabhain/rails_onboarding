@@ -19,7 +19,7 @@
       <span class="flash-icon" aria-hidden="true"><%= icons[type] %></span>
       <span class="flash-message" role="alert"><%= message %></span>
       <form method="dialog">
-        <button class="flash-close" aria-label="Dismiss">×</button>
+        <button class="flash-close" aria-label="<%= RailsOnboarding::Localization.text("common.dismiss") %>">×</button>
       </form>
     </dialog>
   <% end %>

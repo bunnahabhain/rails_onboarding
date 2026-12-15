@@ -3,54 +3,56 @@
     <div class="milestone-icon-large">
       <%= @milestone[:icon] %>
     </div>
-    <h1 class="milestone-title"><%= @milestone[:title] %></h1>
-    <p class="milestone-description"><%= @milestone[:description] %></p>
+    <h1 class="milestone-title"><%= localized_milestone_title(@milestone) %></h1>
+    <p class="milestone-description"><%= localized_milestone_description(@milestone) %></p>
     
     <div class="milestone-meta">
       <div class="milestone-points">
         <span class="points-value"><%= @milestone[:points] %></span>
-        <span class="points-label">points</span>
+        <span class="points-label"><%= onboarding_text("milestones.points_label") %></span>
       </div>
       
       <% if @achieved %>
         <div class="achievement-status onboarding-achieved">
           <span class="status-icon">✅</span>
-          <span class="status-text">Achieved</span>
+          <span class="status-text"><%= onboarding_text("milestones.status_achieved") %></span>
         </div>
       <% else %>
         <div class="achievement-status onboarding-pending">
           <span class="status-icon">⏳</span>
-          <span class="status-text">Not Yet Achieved</span>
+          <span class="status-text"><%= onboarding_text("milestones.status_pending") %></span>
         </div>
       <% end %>
     </div>
   </div>
 
   <div class="milestone-info">
-    <h3>How to achieve this milestone:</h3>
+    <h3><%= onboarding_text("milestones.how_heading") %></h3>
     <div class="achievement-requirements">
       <% if @milestone[:trigger] == :onboarding_step_completed %>
-        <p>Complete the <strong><%= @milestone[:conditions][:step].to_s.humanize %></strong> step in onboarding.</p>
+        <% step_name = @milestone[:conditions][:step] %>
+        <% step = RailsOnboarding.configuration.step_by_name(step_name) %>
+        <p><%= onboarding_text("milestones.how_step_html", step: tag.strong(step ? localized_step_title(step) : step_name.to_s.humanize)) %></p>
       <% elsif @milestone[:trigger] == :onboarding_completed %>
-        <p>Complete the entire onboarding flow.</p>
+        <p><%= onboarding_text("milestones.how_completed") %></p>
       <% elsif @milestone[:trigger] == :custom %>
         <% if @milestone[:key] == :early_adopter %>
-          <p>Join within the first hour of account creation.</p>
+          <p><%= onboarding_text("milestones.how_early_adopter") %></p>
         <% else %>
-          <p>This milestone has custom requirements.</p>
+          <p><%= onboarding_text("milestones.how_custom") %></p>
         <% end %>
       <% else %>
-        <p>Complete specific actions to unlock this achievement.</p>
+        <p><%= onboarding_text("milestones.how_other") %></p>
       <% end %>
     </div>
   </div>
 
   <div class="milestone-actions">
-    <%= link_to "← Back to Achievements", milestones_path, class: "onboarding-btn onboarding-btn-secondary" %>
+    <%= link_to onboarding_text("milestones.back"), milestones_path, class: "onboarding-btn onboarding-btn-secondary" %>
     
     <% unless @achieved %>
       <% if current_user.needs_onboarding? %>
-        <%= link_to "Continue Onboarding", onboarding_path, class: "onboarding-btn onboarding-btn-primary" %>
+        <%= link_to onboarding_text("milestones.continue"), onboarding_path, class: "onboarding-btn onboarding-btn-primary" %>
       <% end %>
     <% end %>
   </div>

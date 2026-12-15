@@ -46,45 +46,25 @@ module RailsOnboarding
       t_onboarding("milestones.#{key}", **options)
     end
 
-    # Get localized step title
+    # One of the engine's own sentences, in English where the locale has none. See Localization.
+    def onboarding_text(key, **options)
+      Localization.text(key, **options)
+    end
+
+    # A step's configured title, hint or description, translated where there is a translation.
     #
     # @param step [Hash] Step configuration
-    # @return [String] Localized step title
-    def localized_step_title(step)
-      return step[:title] unless step[:title_key]
+    def localized_step_title(step) = Localization.step(step, :title)
+    def localized_step_hint(step) = Localization.step(step, :hint)
+    def localized_step_description(step) = Localization.step(step, :description)
 
-      I18n.t(step[:title_key], default: step[:title])
-    end
-
-    # Get localized step description
-    #
-    # @param step [Hash] Step configuration
-    # @return [String] Localized step description
-    def localized_step_description(step)
-      return step[:description] unless step[:description_key]
-
-      I18n.t(step[:description_key], default: step[:description] || "")
-    end
-
-    # Get localized milestone title
-    #
     # @param milestone [Hash] Milestone configuration
-    # @return [String] Localized milestone title
-    def localized_milestone_title(milestone)
-      return milestone[:title] unless milestone[:title_key]
+    def localized_milestone_title(milestone) = Localization.milestone(milestone, :title)
+    def localized_milestone_description(milestone) = Localization.milestone(milestone, :description)
 
-      I18n.t(milestone[:title_key], default: milestone[:title])
-    end
-
-    # Get localized milestone description
-    #
-    # @param milestone [Hash] Milestone configuration
-    # @return [String] Localized milestone description
-    def localized_milestone_description(milestone)
-      return milestone[:description] unless milestone[:description_key]
-
-      I18n.t(milestone[:description_key], default: milestone[:description] || "")
-    end
+    def localized_welcome_heading = Localization.welcome(:heading)
+    def localized_welcome_subheading = Localization.welcome(:subheading)
+    def localized_welcome_feature(feature) = Localization.welcome_feature(feature)
 
     # Get available locales for onboarding
     #
