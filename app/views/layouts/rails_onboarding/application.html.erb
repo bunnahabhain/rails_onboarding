@@ -1,14 +1,18 @@
 <!DOCTYPE html>
-<html>
+<html lang="<%= I18n.locale %>">
 <head>
   <meta charset="utf-8">
   <%# Without this, mobile Safari renders at a virtual ~980px desktop-width
       viewport and zooms out to fit the physical screen - everything (text,
       buttons, spacing) looks shrunk even though the CSS itself is correct. %>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= RailsOnboarding.configuration.app_name.presence || Rails.application.class.module_parent.name %> Onboarding</title>
+  <title><%= onboarding_text("page_title", app: RailsOnboarding.configuration.app_name.presence || Rails.application.class.module_parent.name) %></title>
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
+
+  <%# Empty until the host overrides it: a place for tags of its own on every page of this layout, such
+      as one Turbo tracks so that a change of language loads the page afresh. %>
+  <%= render "rails_onboarding/onboarding/custom_head" %>
 
   <%= yield :head %>
 

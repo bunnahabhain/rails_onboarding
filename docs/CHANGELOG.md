@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **The pages a member sees can be translated.** The welcome step, the progress
+  header, the banner, the step controls, Milestones and their messages read
+  `config/locales`, which now has all of them in English, French and Spanish.
+  English wording is unchanged, and a language the engine does not ship still
+  reads English.
+- **A host translates its own configuration by adding keys**, leaving the
+  initializer as it is: `rails_onboarding.steps.<name>.title` and `.hint`,
+  `rails_onboarding.milestones.<key>.title` and `.description`,
+  `rails_onboarding.welcome.heading_text` and `.subheading_text`, and
+  `rails_onboarding.welcome.features.<key>` for a welcome feature given a `key:`.
+  With no such key the configured words are shown.
+- **The engine layout says its language** (`<html lang>`), and renders
+  `rails_onboarding/onboarding/_custom_head`, empty until a host overrides it.
+- `tour` takes `progressText` ("Step {current} of {total}"), and `tooltip` takes
+  `dismissLabel`.
+
+### Fixed
+
+- **The progress header keeps its step.** The `progress` controller overwrote the
+  server's step with "Step 1" and its bar with 0% on every page where it
+  connected, which since 0.8.16 includes the engine's own pages in a bundled app.
+- **The skip buttons wrap** when their labels are too long for a phone.
+
+### Changed
+
+- A milestone's page names the step it needs by the step's title rather than its
+  internal name.
+
+Bundled apps vendor the Stimulus controllers: re-copy `progress_controller.js`,
+`tour_controller.js` and `tooltip_controller.js`.
+
 ## [0.8.16] - 2026-10-18
 
 ### Fixed

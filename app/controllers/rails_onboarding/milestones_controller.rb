@@ -30,7 +30,7 @@ module RailsOnboarding
       @milestone = RailsOnboarding.configuration.milestone_by_key(milestone_key)
 
       unless @milestone
-        redirect_to milestones_path, alert: "Milestone not found"
+        redirect_to milestones_path, alert: Localization.text("flash.milestone_not_found")
         return
       end
 
@@ -121,13 +121,13 @@ module RailsOnboarding
       # stand: they run in view context, where helper_method has already defined
       # a public current_user.
       unless respond_to?(:current_user, true) && current_user
-        redirect_to main_app.root_path, alert: "Please log in to view milestones"
+        redirect_to main_app.root_path, alert: Localization.text("flash.milestones_sign_in")
       end
     end
 
     def check_milestones_enabled
       unless RailsOnboarding.configuration.enable_milestones
-        redirect_to main_app.root_path, alert: "Milestones are not enabled"
+        redirect_to main_app.root_path, alert: Localization.text("flash.milestones_disabled")
       end
     end
   end

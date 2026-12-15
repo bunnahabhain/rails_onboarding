@@ -1,5 +1,8 @@
 en:
   rails_onboarding:
+    # The browser tab, on the engine's own pages
+    page_title: "%{app} Onboarding"
+
     # Navigation
     navigation:
       next: "Next"
@@ -8,6 +11,8 @@ en:
       skip_all: "Skip All"
       finish: "Finish"
       restart: "Restart"
+      skip_step: "Skip this step"
+      exit: "Exit onboarding"
 
     # Actions
     actions:
@@ -30,6 +35,10 @@ en:
     progress:
       step_of: "Step %{current} of %{total}"
       percent_complete: "%{percent}% complete"
+      step: "Step %{current}"
+      of: "of %{total}"
+      points: "%{points} points"
+      latest: "Latest: %{milestone}"
 
     # Tooltips
     tooltips:
@@ -42,6 +51,28 @@ en:
       achievement_unlocked: "Achievement Unlocked!"
       points_earned: "%{points} points earned"
       view_all: "View all achievements"
+      heading: "Your Achievements"
+      total_points: "Total Points"
+      count_label: "Milestones"
+      achieved: "Achieved Milestones"
+      available: "Available Milestones"
+      none: "No milestones available"
+      none_hint: "Complete onboarding steps to start earning achievements!"
+      achieved_heading: "Milestone Achieved!"
+      you_earned: "You earned"
+      points_exclaimed: "points!"
+      view_all_achievements: "View All Achievements"
+      points_label: "points"
+      status_achieved: "Achieved"
+      status_pending: "Not Yet Achieved"
+      how_heading: "How to achieve this milestone:"
+      how_step_html: "Complete the %{step} step in onboarding."
+      how_completed: "Complete the entire onboarding flow."
+      how_early_adopter: "Join within the first hour of account creation."
+      how_custom: "This milestone has custom requirements."
+      how_other: "Complete specific actions to unlock this achievement."
+      back: "← Back to Achievements"
+      continue: "Continue Onboarding"
 
     # Errors
     errors:
@@ -60,3 +91,50 @@ en:
       confirm: "Confirm"
       yes: "Yes"
       no: "No"
+      dismiss: "Dismiss"
+      home: "Home"
+
+    banner:
+      step_html: "Step %{current} of %{total}: %{step}"
+      continue: "Continue setup →"
+
+    welcome:
+      heading: "We're excited to have you here!"
+      subheading: "Now, let's take a few moments to get you set up and familiar with a few things you need to know to get started."
+      features_heading: "What you'll learn:"
+      time_estimate_html: "<strong>Estimated time:</strong> About 3-5 minutes"
+      start: "Let's Get Started! 🎉"
+      features:
+        default_profile: "Set up your profile"
+        default_item: "Create your first item"
+        default_explore: "Explore key features"
+
+    help:
+      heading: "Need assistance?"
+      close: "Got it"
+      welcome: "This onboarding will help you get familiar with the key features. You can skip any step that's not mandatory."
+      profile: "Setting up your profile helps personalize your experience. All settings can be changed later."
+      first_action: "Choose any action that interests you most - you can explore all features after onboarding."
+      explore: "This overview shows you what's available. Don't worry about remembering everything!"
+      other: "Take your time with each step. You can always access help from the main menu later."
+
+    step:
+      intro: "Welcome to the %{step} step of your onboarding journey."
+      intro_unnamed: "Welcome to this step of your onboarding journey."
+      heading: "Step: %{step}"
+      not_configured: "This step is not yet fully configured. Please contact support if you see this message."
+      missing_heading: "Configuration Error"
+      missing: "No step information is available. Please check your onboarding configuration."
+
+    flash:
+      invalid_step: "Invalid step. Redirecting to current step."
+      invalid_step_retry: "Invalid step. Please try again."
+      completed: "Welcome! You've completed the onboarding."
+      milestones_achieved: "Milestones achieved: %{milestones}"
+      not_found: "Resource not found. Please try again."
+      unexpected_error: "An unexpected error occurred. Please try again or contact support."
+      configuration_error: "Onboarding configuration error. Please contact support."
+      milestone_not_found: "Milestone not found"
+      milestones_sign_in: "Please log in to view milestones"
+      milestones_disabled: "Milestones are not enabled"
+      too_many_requests: "Too many requests. Please retry after %{seconds} seconds."

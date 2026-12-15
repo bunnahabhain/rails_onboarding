@@ -19,24 +19,24 @@
           <div class="achievement-icon"><%= milestone[:icon] %></div>
         </div>
         
-        <h2 class="achievement-title">Milestone Achieved!</h2>
-        <h3 class="milestone-name"><%= milestone[:title] %></h3>
-        <p class="milestone-description"><%= milestone[:description] %></p>
+        <h2 class="achievement-title"><%= RailsOnboarding::Localization.text("milestones.achieved_heading") %></h2>
+        <h3 class="milestone-name"><%= RailsOnboarding::Localization.milestone(milestone, :title) %></h3>
+        <p class="milestone-description"><%= RailsOnboarding::Localization.milestone(milestone, :description) %></p>
         
         <div class="points-earned">
-          <span class="points-label">You earned</span>
+          <span class="points-label"><%= RailsOnboarding::Localization.text("milestones.you_earned") %></span>
           <span class="points-value">+<%= milestone[:points] %></span>
-          <span class="points-label">points!</span>
+          <span class="points-label"><%= RailsOnboarding::Localization.text("milestones.points_exclaimed") %></span>
         </div>
       </div>
       
       <!-- Action buttons -->
       <div class="celebration-actions">
         <button class="onboarding-btn onboarding-btn-primary" data-action="click->milestone-celebration#dismiss">
-          Continue
+          <%= RailsOnboarding::Localization.text("actions.continue") %>
         </button>
         <button class="onboarding-btn onboarding-btn-secondary" data-action="click->milestone-celebration#viewAllMilestones">
-          View All Achievements
+          <%= RailsOnboarding::Localization.text("milestones.view_all_achievements") %>
         </button>
       </div>
     </div>

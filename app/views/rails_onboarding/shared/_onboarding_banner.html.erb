@@ -28,9 +28,9 @@
         <div class="onboarding-progress-fill" style="--onboarding-progress-width: <%= current_user.onboarding_progress %>%"></div>
       </div>
       <span class="onboarding-banner-step">
-        Step <%= RailsOnboarding.configuration.step_index(step[:name]).to_i + 1 %>
-        of <%= RailsOnboarding.configuration.total_steps %>:
-        <strong><%= step[:icon] %> <%= step[:title] %></strong>
+        <%= RailsOnboarding::Localization.text("banner.step_html", current: RailsOnboarding.configuration.step_index(step[:name]).to_i + 1,
+                                                total: RailsOnboarding.configuration.total_steps,
+                                                step: tag.strong("#{step[:icon]} #{RailsOnboarding::Localization.step(step, :title)}")) %>
       </span>
     </div>
     <div class="onboarding-banner-actions">
@@ -41,11 +41,11 @@
           does nothing visible. Offer it only when it leads somewhere. %>
       <% continue_offered = !defined?(onboarding_continue_available?) || onboarding_continue_available? %>
       <% if continue_offered %>
-        <%= link_to "Continue setup →", onboarding_root,
+        <%= link_to RailsOnboarding::Localization.text("banner.continue"), onboarding_root,
                     class: "onboarding-banner-continue" %>
       <% end %>
       <% if step[:skippable] %>
-        <%= button_to "Skip this step", rails_onboarding.skip_onboarding_path,
+        <%= button_to RailsOnboarding::Localization.text("navigation.skip_step"), rails_onboarding.skip_onboarding_path,
                       method: :post, class: "onboarding-banner-skip" %>
       <% end %>
       <%# A step that is neither skippable nor yet satisfied offers neither
@@ -54,7 +54,7 @@
           is individually correct. Say what will move the member on instead, so
           the banner always answers "how do I proceed?". %>
       <% if !step[:skippable] && !continue_offered && step[:hint].present? %>
-        <span class="onboarding-banner-hint"><%= step[:hint] %></span>
+        <span class="onboarding-banner-hint"><%= RailsOnboarding::Localization.step(step, :hint) %></span>
       <% end %>
     </div>
   </div>

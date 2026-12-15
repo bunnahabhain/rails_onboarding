@@ -1,5 +1,8 @@
 fr:
   rails_onboarding:
+    # The browser tab, on the engine's own pages
+    page_title: "%{app} : premiers pas"
+
     # Navigation
     navigation:
       next: "Suivant"
@@ -8,6 +11,8 @@ fr:
       skip_all: "Tout Passer"
       finish: "Terminer"
       restart: "Recommencer"
+      skip_step: "Passer cette étape"
+      exit: "Quitter la mise en route"
 
     # Actions
     actions:
@@ -30,6 +35,10 @@ fr:
     progress:
       step_of: "Étape %{current} sur %{total}"
       percent_complete: "%{percent}% terminé"
+      step: "Étape %{current}"
+      of: "sur %{total}"
+      points: "%{points} points"
+      latest: "Dernière réussite : %{milestone}"
 
     # Tooltips
     tooltips:
@@ -42,6 +51,28 @@ fr:
       achievement_unlocked: "Succès Débloqué!"
       points_earned: "%{points} points gagnés"
       view_all: "Voir tous les succès"
+      heading: "Vos réussites"
+      total_points: "Total des points"
+      count_label: "Étapes franchies"
+      achieved: "Étapes franchies"
+      available: "Étapes à franchir"
+      none: "Aucune étape pour le moment"
+      none_hint: "Avancez dans la mise en route pour obtenir vos premières réussites!"
+      achieved_heading: "Étape franchie!"
+      you_earned: "Vous avez gagné"
+      points_exclaimed: "points!"
+      view_all_achievements: "Voir toutes vos réussites"
+      points_label: "points"
+      status_achieved: "Franchie"
+      status_pending: "Pas encore franchie"
+      how_heading: "Comment franchir cette étape :"
+      how_step_html: "Terminez l'étape %{step} de la mise en route."
+      how_completed: "Terminez toute la mise en route."
+      how_early_adopter: "Inscrivez-vous dans l'heure suivant la création du compte."
+      how_custom: "Cette étape a ses propres conditions."
+      how_other: "Certaines actions permettent de franchir cette étape."
+      back: "← Retour à vos réussites"
+      continue: "Continuer la mise en route"
 
     # Errors
     errors:
@@ -60,3 +91,50 @@ fr:
       confirm: "Confirmer"
       yes: "Oui"
       no: "Non"
+      dismiss: "Fermer"
+      home: "Accueil"
+
+    banner:
+      step_html: "Étape %{current} sur %{total} : %{step}"
+      continue: "Continuer →"
+
+    welcome:
+      heading: "Nous sommes ravis de vous accueillir!"
+      subheading: "Prenons quelques instants pour configurer votre compte et voir l'essentiel avant de commencer."
+      features_heading: "Au programme :"
+      time_estimate_html: "<strong>Durée estimée :</strong> de 3 à 5 minutes"
+      start: "C'est parti! 🎉"
+      features:
+        default_profile: "Configurer votre profil"
+        default_item: "Créer votre premier élément"
+        default_explore: "Explorer les principales fonctions"
+
+    help:
+      heading: "Besoin d'aide?"
+      close: "Compris"
+      welcome: "Cette mise en route vous présente les principales fonctions. Vous pouvez passer toute étape facultative."
+      profile: "Votre profil sert à personnaliser votre expérience. Vous pourrez tout modifier plus tard."
+      first_action: "Choisissez ce qui vous intéresse le plus : vous pourrez explorer le reste ensuite."
+      explore: "Voici un aperçu de ce qui vous est offert. Inutile de tout retenir!"
+      other: "Prenez votre temps à chaque étape. Vous trouverez toujours de l'aide dans le menu principal."
+
+    step:
+      intro: "Bienvenue à cette étape : %{step}."
+      intro_unnamed: "Bienvenue à cette étape de votre mise en route."
+      heading: "Étape : %{step}"
+      not_configured: "Cette étape n'est pas encore prête. Écrivez au soutien si vous voyez ce message."
+      missing_heading: "Erreur de configuration"
+      missing: "Aucune information sur cette étape. Vérifiez la configuration de la mise en route."
+
+    flash:
+      invalid_step: "Cette étape n'est pas valide. Voici l'étape en cours."
+      invalid_step_retry: "Cette étape n'est pas valide. Veuillez réessayer."
+      completed: "Bienvenue! Votre mise en route est terminée."
+      milestones_achieved: "Étapes franchies : %{milestones}"
+      not_found: "Page introuvable. Veuillez réessayer."
+      unexpected_error: "Une erreur inattendue s'est produite. Veuillez réessayer ou écrire au soutien."
+      configuration_error: "Erreur de configuration de la mise en route. Veuillez écrire au soutien."
+      milestone_not_found: "Étape introuvable"
+      milestones_sign_in: "Connectez-vous pour voir vos étapes franchies"
+      milestones_disabled: "Les étapes ne sont pas activées"
+      too_many_requests: "Trop de demandes. Veuillez réessayer dans %{seconds} secondes."

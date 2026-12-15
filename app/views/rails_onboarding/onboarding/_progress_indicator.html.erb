@@ -33,21 +33,21 @@
             (application.css pairs it with .step-heading at 3xl/700), so using it
             for a progress label rendered each step name at heading size. The
             surrounding .step-label already supplies the intended styling. %>
-        <div class="step-label"><%= step[:title] %></div>
+        <div class="step-label"><%= localized_step_title(step) %></div>
       </div>
     <% end %>
   </div>
 
   <div class="onboarding-progress-text">
-    <span class="current-progress">Step <%= current_step_index %></span>
-    <span class="total-steps">of <%= @total_steps %></span>
+    <span class="current-progress"><%= onboarding_text("progress.step", current: current_step_index) %></span>
+    <span class="total-steps"><%= onboarding_text("progress.of", total: @total_steps) %></span>
     
     <% if RailsOnboarding.configuration.enable_milestones && defined?(current_user) && current_user %>
       <div class="milestone-progress">
-        <span class="milestone-points">🏆 <%= current_user.total_milestone_points %> points</span>
-        <% if current_user.recent_milestones(limit: 1).any? %>
+        <span class="milestone-points">🏆 <%= onboarding_text("progress.points", points: current_user.total_milestone_points) %></span>
+        <% if (latest = current_user.recent_milestones(limit: 1).first) %>
           <span class="recent-milestone">
-            Latest: <%= current_user.recent_milestones(limit: 1).first[:icon] %> <%= current_user.recent_milestones(limit: 1).first[:title] %>
+            <%= onboarding_text("progress.latest", milestone: "#{latest[:icon]} #{localized_milestone_title(latest)}") %>
           </span>
         <% end %>
       </div>
